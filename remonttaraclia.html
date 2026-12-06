@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>remonttaraclia — Ремонт техники в Тараклии</title>
+<meta name="description" content="Ремонт телефонов, планшетов, ноутбуков и телевизоров в Тараклии. Диагностика, понятные сроки, прямая связь с мастером. Тел. 078007873.">
+<meta name="theme-color" content="#1a1d21">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1a1d21;
+  --bg-2:#20242a;
+  --card:#282d34;
+  --line:#383e47;
+  --text:#e9ebee;
+  --muted:#9aa2ad;
+  --accent:#e8a33d;
+  --accent-ink:#1a1405;
+  --ok:#6cc59a;
+  --r:10px;
+  --head:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--body);overflow-x:hidden;min-width:320px}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.15;letter-spacing:.005em}
+h1{font-size:clamp(30px,6.2vw,52px)}
+h2{font-size:clamp(25px,4.4vw,36px);margin-bottom:10px}
+h3{font-size:20px;margin-bottom:10px}
+p{max-width:64ch}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:var(--r);border:1px solid var(--line);background:transparent;color:var(--text);font:600 16px/1.2 var(--body);text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--muted);background:var(--card)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:#f0b254;border-color:#f0b254}
+.btn.small{min-height:40px;padding:8px 16px;font-size:15px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(26,29,33,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.2}
+.brand b{font:700 20px/1.1 var(--head)}
+.brand span{font-size:13px;color:var(--muted)}
+nav{display:flex;align-items:center;gap:22px}
+nav a.lnk{text-decoration:none;color:var(--muted);font-size:15px;font-weight:500}
+nav a.lnk:hover{color:var(--text)}
+
+/* hero */
+.hero{padding:56px 0 48px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero p.lead{margin:18px 0 26px;color:#c4c9d0;font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none}
+.tags li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);background:var(--bg-2)}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.ticket h3{font-size:18px;color:var(--muted);font-weight:600;margin-bottom:14px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:15px}
+.ticket dt{color:var(--muted)}
+.ticket dd{text-align:right;font-weight:500}
+.ticket .st{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ok)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+
+/* sections */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sub{color:var(--muted);margin-bottom:32px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card ul{list-style:none;display:grid;gap:7px;color:#c4c9d0;font-size:15px}
+.card li{padding-left:18px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--accent)}
+.note{margin-top:14px;font-size:14px;color:var(--muted)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative}
+.steps .n{display:block;font:700 28px/1 var(--head);color:var(--accent);margin-bottom:10px}
+.steps p{font-size:15px;color:#c4c9d0}
+.terms{margin-top:28px;background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--r);padding:22px}
+.terms ul{list-style:none;display:grid;gap:8px;margin-top:10px;color:#c4c9d0;font-size:15px}
+.terms li{padding-left:18px;position:relative}
+.terms li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--accent)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:start}
+.phone{font:700 clamp(30px,6vw,42px)/1.1 var(--head);margin:12px 0 18px;display:block;text-decoration:none;word-break:break-all}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--muted);font-weight:500}
+input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:400 16px/1.4 var(--body)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+.result{display:none;margin-top:6px}
+.result.show{display:block}
+.result pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;font:400 15px/1.5 var(--body);margin-bottom:12px}
+.hint{font-size:14px;color:var(--muted);margin-top:10px}
+.toast{min-height:20px;font-size:14px;color:var(--ok);margin-top:8px}
+
+/* footer */
+footer{padding:36px 0 44px}
+.foot{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;color:var(--muted);font-size:15px}
+.foot .links{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.foot a{text-decoration:none;color:var(--text)}
+.foot a:hover{color:var(--accent)}
+
+/* responsive */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  nav a.lnk{display:none}
+  .bar{min-height:58px}
+  .hero{padding:36px 0 36px}
+  .hero p.lead{font-size:17px}
+  section{padding:46px 0}
+  .cards,.steps{grid-template-columns:1fr}
+  .actions .btn{width:100%}
+  .foot{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:380px){
+  .brand span{display:none}
+  .btn.small{padding:8px 12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="На главную">
+      <b>remonttaraclia</b>
+      <span>Ремонт техники · Тараклия</span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a class="lnk" href="#services">Услуги</a>
+      <a class="lnk" href="#faults">Частые поломки</a>
+      <a class="lnk" href="#request">Заявка</a>
+      <a class="btn primary small" href="tel:078007873">Позвонить: 078007873</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Ремонт телефонов, планшетов, ноутбуков и телевизоров в Тараклии</h1>
+      <p class="lead">Диагностика и ремонт устройств без лишней суеты. Понятные сроки, связь напрямую и живой подход к каждой поломке.</p>
+      <div class="actions">
+        <a class="btn primary" href="tel:078007873">Позвонить мастеру</a>
+        <a class="btn" href="#request">Оставить заявку</a>
+      </div>
+      <ul class="tags">
+        <li>Тараклия</li>
+        <li>Телефоны, ноуты, ТВ, планшеты</li>
+        <li>Прямая связь с мастером</li>
+      </ul>
+    </div>
+    <aside class="ticket" aria-label="Пример карточки приёма">
+      <h3>Карточка приёма</h3>
+      <dl>
+        <dt>Устройство</dt><dd>Смартфон</dd>
+        <dt>Симптом</dt><dd>Не заряжается</dd>
+        <dt>Осмотр</dt><dd>Разъём, плата, АКБ</dd>
+        <dt>Согласование</dt><dd>Цена и срок до ремонта</dd>
+      </dl>
+      <div class="st"><span class="dot"></span>Сначала диагностика, потом решение</div>
+    </aside>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Что чиним</h2>
+    <p class="sub">Основные направления. Если вашей поломки нет в списке, позвоните: многое решается после осмотра.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>Смартфоны и телефоны</h3>
+        <ul>
+          <li>Экраны и дисплеи</li>
+          <li>Аккумуляторы</li>
+          <li>Разъёмы зарядки</li>
+          <li>Динамики и микрофоны</li>
+          <li>Кнопки</li>
+          <li>Программные неполадки</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Ноутбуки</h3>
+        <ul>
+          <li>Чистка и замена термопасты</li>
+          <li>Экраны</li>
+          <li>Клавиатуры</li>
+          <li>Разъёмы</li>
+          <li>Накопители и оперативная память</li>
+          <li>Настройка системы</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Планшеты</h3>
+        <ul>
+          <li>Дисплеи</li>
+          <li>Батареи</li>
+          <li>Разъёмы питания</li>
+          <li>Восстановление работы</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Телевизоры и техника</h3>
+        <ul>
+          <li>Диагностика</li>
+          <li>Блоки питания</li>
+          <li>Подсветка и изображение</li>
+          <li>Разъёмы и мелкая электроника</li>
+        </ul>
+        <p class="note">Детали и объём работ уточняются при осмотре.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faults">
+  <div class="wrap">
+    <h2>Частые поломки и как мы работаем</h2>
+    <p class="sub">Четыре понятных шага от звонка до выдачи устройства.</p>
+    <ol class="steps">
+      <li><span class="n">01</span><h3>Обращение</h3><p>Вы описываете поломку по телефону или через форму.</p></li>
+      <li><span class="n">02</span><h3>Осмотр и диагностика</h3><p>Находим причину, чтобы не менять лишнего.</p></li>
+      <li><span class="n">03</span><h3>Согласование</h3><p>Называем работы и стоимость. Без вашего согласия ремонт не начинается.</p></li>
+      <li><span class="n">04</span><h3>Проверка и выдача</h3><p>Проверяем устройство вместе с вами и отдаём.</p></li>
+    </ol>
+    <div class="terms">
+      <h3>Честные условия</h3>
+      <ul>
+        <li>Точная цена и сроки зависят от модели и наличия запчастей.</li>
+        <li>Сначала диагностика и осмотр, потом разговор о стоимости.</li>
+        <li>Бережное отношение к технике и к вашим данным.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="request">
+  <div class="wrap">
+    <h2>Быстрая заявка</h2>
+    <p class="sub">Позвоните сразу или заполните форму: мы соберём текст заявки, который можно отправить мастеру.</p>
+    <div class="contact-grid">
+      <div class="card">
+        <h3>Прямой номер</h3>
+        <a class="phone" href="tel:078007873">078007873</a>
+        <div class="actions">
+          <a class="btn primary" href="tel:078007873">Позвонить</a>
+          <button class="btn" type="button" id="copyPhone">Скопировать номер</button>
+        </div>
+        <div class="toast" id="phoneToast" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h3>Заявка на ремонт</h3>
+        <form id="form" novalidate>
+          <label>Ваше имя
+            <input type="text" id="name" autocomplete="name" placeholder="Как к вам обращаться" required>
+          </label>
+          <label>Устройство
+            <select id="device">
+              <option>Телефон</option>
+              <option>Планшет</option>
+              <option>Ноутбук</option>
+              <option>Телевизор</option>
+              <option>Другое</option>
+            </select>
+          </label>
+          <label>Описание проблемы
+            <textarea id="problem" placeholder="Модель и что случилось: не включается, разбит экран, не заряжается…" required></textarea>
+          </label>
+          <label>Удобный способ связи
+            <select id="contact">
+              <option>Звонок</option>
+              <option>SMS</option>
+              <option>Viber</option>
+              <option>Telegram</option>
+              <option>WhatsApp</option>
+            </select>
+          </label>
+          <label>Ваш телефон
+            <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="Например, 07XXXXXXX">
+          </label>
+          <button class="btn primary" type="submit">Составить заявку</button>
+          <div class="toast" id="formToast" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="result" id="result">
+          <pre id="out"></pre>
+          <button class="btn" type="button" id="copyText">Скопировать текст</button>
+          <p class="hint">Отправьте скопированный текст мастеру в удобном мессенджере или назовите его по телефону 078007873.</p>
+          <div class="toast" id="copyToast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div><b>remonttaraclia</b> · Ремонт техники в Тараклии</div>
+      <div><a href="tel:078007873">078007873</a></div>
+    </div>
+    <div class="links">
+      <a href="https://www.tiktok.com/@remonttaraclia" target="_blank" rel="noopener noreferrer">TikTok @remonttaraclia</a>
+      <a class="btn small" href="#top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function $(id){return document.getElementById(id)}
+
+  function copy(text, toastEl, okMsg){
+    function done(ok){
+      toastEl.textContent = ok ? okMsg : "Не удалось скопировать. Выделите текст и скопируйте вручную.";
+      setTimeout(function(){toastEl.textContent=""}, 2500);
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly","");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){done(true)}, fallback);
+    } else { fallback(); }
+  }
+
+  $("copyPhone").addEventListener("click", function(){
+    copy("078007873", $("phoneToast"), "Номер скопирован");
+  });
+
+  $("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = $("name").value.trim();
+    var problem = $("problem").value.trim();
+    var toast = $("formToast");
+    if(!name || !problem){
+      toast.style.color = "var(--accent)";
+      toast.textContent = "Укажите имя и опишите проблему.";
+      (!name ? $("name") : $("problem")).focus();
+      return;
+    }
+    toast.textContent = "";
+    var phone = $("phone").value.trim();
+    var lines = [
+      "Заявка на ремонт (remonttaraclia)",
+      "Имя: " + name,
+      "Устройство: " + $("device").value,
+      "Проблема: " + problem,
+      "Способ связи: " + $("contact").value
+    ];
+    if(phone) lines.push("Мой телефон: " + phone);
+    $("out").textContent = lines.join("\n");
+    var r = $("result");
+    r.classList.add("show");
+    r.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+
+  $("copyText").addEventListener("click", function(){
+    copy($("out").textContent, $("copyToast"), "Текст заявки скопирован");
+  });
+})();
+</script>
+</body>
+</html>
